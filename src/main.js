@@ -2156,7 +2156,7 @@ function runPrintExport(format, single) {
           const g = solidTPMSGeometry(i.gy, o.n, o.cut);
           const m = new THREE.Mesh(g);
           const targetMm = sizeOverride || 100;
-          const fname = `shapes-${X.id}-${o.n}x.${ext}`;
+          const fname = `tessellarium-${X.id}-${o.n}x.${ext}`;
           const res =
             format === '3mf'
               ? groupsTo3MF([{ name: i.n, color: '#ff7a4d', meshes: [m] }], { targetSizeMm: targetMm, label: i.n })
@@ -2182,7 +2182,7 @@ function runPrintExport(format, single) {
       : visible;
     const C = colours();
     const suffix = single ? 'piece' : includeTray ? 'puzzle-tray' : 'model';
-    const fname = `shapes-${X.id}-${suffix}.${ext}`;
+    const fname = `tessellarium-${X.id}-${suffix}.${ext}`;
 
     // Flat tiles: use exact mm clearance shrink, chamfer bevels, colour groups & optional puzzle tray!
     if (i.flat && selected[0]?.poly) {

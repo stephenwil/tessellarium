@@ -71,6 +71,21 @@ h3 {
   display: grid;
   gap: 10px;
 }
+.brand-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-head h1 {
+  font-size: 27px;
+  letter-spacing: -0.02em;
+}
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  flex: none;
+}
 .brand-actions {
   display: flex;
   flex-wrap: wrap;

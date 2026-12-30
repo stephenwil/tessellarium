@@ -1,16 +1,25 @@
-# Shapes that fit
+<p align="center">
+  <img src="public/icon.svg" alt="Tessellarium logo" width="112" height="112">
+</p>
 
-An installable, 100% offline 3D Progressive Web App (PWA) for exploring tessellations, regular & semi-regular solids, metal crystals, phase transitions, dislocations, minimal surfaces, Escher tiles, all 17 wallpaper symmetry groups, and all 15 convex pentagon tilings.
+<h1 align="center">Tessellarium</h1>
 
-**Live app:** https://stephenwil.github.io/shapes-that-fit/
-- **17 Wallpaper Groups Studio:** https://stephenwil.github.io/shapes-that-fit/wallpaper.html
-- **15 Convex Pentagons Guide:** https://stephenwil.github.io/shapes-that-fit/pentagons.html
+<p align="center">
+  An installable, 100% offline 3D Progressive Web App for exploring tessellations, metal crystal structures, minimal surfaces, Escher tiles, all 17 wallpaper groups, and all 15 convex pentagon tilings — with built-in 3D-printable STL &amp; multicolour 3MF export.
+</p>
 
-## Features
+<p align="center">
+  <a href="https://stephenwil.github.io/tessellarium/"><strong>Open Live App</strong></a> ·
+  <a href="https://stephenwil.github.io/tessellarium/wallpaper.html">17 Wallpaper Groups</a> ·
+  <a href="https://stephenwil.github.io/tessellarium/pentagons.html">15 Convex Pentagons</a> ·
+  <a href="ROADMAP.md">Roadmap &amp; Labs</a>
+</p>
+
+## What's Inside
 
 - **47 interactive 3D models** across Shapes, Materials, Patterns, and all 15 convex Pentagon tilings:
   - **Aperiodic & 3D quasicrystals:** Hat → Turtle → Spectre continuous morph (`Tile(a, b)`), chiral Spectre, Penrose rhombs, and 3D Ammann–Kramer icosahedral Quasicrystal.
-  - **Metals & physics:** Copper (FCC), Magnesium (HCP), Iron (BCC), Steel BCC ↔ FCC temperature & martensite quench, animated Dislocation slip (pure vs. alloy-pinned), Diamond, Graphite, Salt, Perovskite, Metal grains, Weaire–Phelan foam, and the minimal-surface trio (**Gyroid**, **Schwarz P**, **Schwarz D**).
+  - **Metals & physics:** Copper (FCC), Magnesium (HCP), Iron (BCC), Steel BCC ↔ FCC temperature & martensite quench, animated Dislocation slip (pure vs. alloy-pinned), Diamond, Graphite, Table salt, Perovskite, Metal grains, Weaire–Phelan foam, and the minimal-surface trio (**Gyroid**, **Schwarz P**, **Schwarz D**).
 - **3D Print Studio (STL & Multicolour 3MF):**
   - Export single pieces or full models in binary **STL** or **multicolour `.3mf`** (separate colour objects + `<basematerials>` for OrcaSlicer, Bambu Studio, PrusaSlicer, and Flashforge AD5X).
   - Configurable size (mm), flat-tile thickness, inward clearance gap (`0.00–0.50 mm`), 45° chamfer bevels, and an optional matching rounded-corner **puzzle tray**.
@@ -30,4 +39,4 @@ npm run build    # production offline PWA build into dist/
 npm run preview  # serve production dist/ on 0.0.0.0:4173
 ```
 
-Because `vite.config.js` uses `base: './'`, the built `dist/` folder deploys cleanly to GitHub Pages (`.github/workflows/deploy-pages.yml`), Cloudflare Pages, Netlify, or any HTTPS static host.
+Because `vite.config.js` uses `base: './'`, `dist/` deploys cleanly to GitHub Pages (`.github/workflows/deploy-pages.yml`), Cloudflare Pages, Netlify, or any HTTPS static host. See [ROADMAP.md](ROADMAP.md) for upcoming Metal Alloy Labs, Real-Life Structure Labs, and diffraction tools.

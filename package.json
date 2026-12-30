@@ -1,9 +1,9 @@
 {
-  "name": "shapes-that-fit",
-  "version": "1.0.0",
+  "name": "tessellarium",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Installable 3D tessellation, crystal structure, Escher tile, and 15 convex pentagon tiling explorer (PWA)",
+  "description": "Tessellarium — installable offline 3D PWA for tessellations, metal crystals, Escher tiles, 17 wallpaper groups, 15 convex pentagons, and 3D-printable STL/3MF export",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",

@@ -1,16 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="108" fill="#1b2354"/>
-  <!-- Isometric tessellation cluster: 3 interlocking rhombic / hexagonal cells -->
-  <g stroke="#12162e" stroke-width="10" stroke-linejoin="round">
-    <!-- Top face (sand) -->
-    <polygon points="256,82 392,160 256,238 120,160" fill="#ffe2a0"/>
-    <!-- Left face (coral) -->
-    <polygon points="120,160 256,238 256,394 120,316" fill="#ff7a4d"/>
-    <!-- Right face (sky) -->
-    <polygon points="392,160 256,238 256,394 392,316" fill="#7fd0f2"/>
-    <!-- Inner facets suggesting truncated octahedron / tiling -->
-    <polygon points="256,164 324,203 256,242 188,203" fill="#ffffff" opacity="0.92"/>
-    <polygon points="188,203 256,242 256,320 188,281" fill="#ff9f7d" opacity="0.92"/>
-    <polygon points="324,203 256,242 256,320 324,281" fill="#b4e5fa" opacity="0.92"/>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#253175"/>
+      <stop offset="100%" stop-color="#121738"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="204" fill="none" stroke="#7fd0f2" stroke-width="3" opacity="0.28" stroke-dasharray="10 8"/>
+  <g stroke="#12162e" stroke-width="8" stroke-linejoin="round">
+    <polygon points="256,190 200,159.01 256,70 312,159.01" fill="#ffe2a0"/>
+    <polygon points="313.16,223 312,159.01 417.08,163 368,256" fill="#7fd0f2"/>
+    <polygon points="313.16,289 368,256 417.08,349 312,352.99" fill="#ff7a4d"/>
+    <polygon points="256,322 312,352.99 256,442 200,352.99" fill="#ffe2a0"/>
+    <polygon points="198.84,289 200,352.99 94.92,349 144,256" fill="#7fd0f2"/>
+    <polygon points="198.84,223 144,256 94.92,163 200,159.01" fill="#ff7a4d"/>
+    <polygon points="256,190 312,159.01 313.16,223" fill="#58b2dc"/>
+    <polygon points="313.16,223 368,256 313.16,289" fill="#f06135"/>
+    <polygon points="313.16,289 312,352.99 256,322" fill="#f3c76b"/>
+    <polygon points="256,322 200,352.99 198.84,289" fill="#58b2dc"/>
+    <polygon points="198.84,289 144,256 198.84,223" fill="#f06135"/>
+    <polygon points="198.84,223 200,159.01 256,190" fill="#f3c76b"/>
+    <polygon points="256,256 198.84,223 256,190 313.16,223" fill="#fff8eb"/>
+    <polygon points="256,256 256,322 198.84,289 198.84,223" fill="#ff7a4d"/>
+    <polygon points="256,256 313.16,223 313.16,289 256,322" fill="#7fd0f2"/>
   </g>
+  <circle cx="358" cy="79.33" r="5.5" fill="#ffe2a0"/>
+  <circle cx="460" cy="256" r="5.5" fill="#ffe2a0"/>
+  <circle cx="358" cy="432.67" r="5.5" fill="#ffe2a0"/>
+  <circle cx="154" cy="432.67" r="5.5" fill="#ffe2a0"/>
+  <circle cx="52" cy="256" r="5.5" fill="#ffe2a0"/>
+  <circle cx="154" cy="79.33" r="5.5" fill="#ffe2a0"/>
 </svg>

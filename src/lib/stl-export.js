@@ -287,7 +287,7 @@ export function meshesToBinarySTL(meshesOrGroups, options = {}) {
 
   const buf = new ArrayBuffer(84 + totalTris * 50);
   const view = new DataView(buf);
-  const header = `Shapes that fit - ${options.label || 'model'} (mm)`.slice(0, 79);
+  const header = `Tessellarium - ${options.label || 'model'} (mm)`.slice(0, 79);
   for (let i = 0; i < header.length; i++) view.setUint8(i, header.charCodeAt(i));
   view.setUint32(80, totalTris, true);
 
@@ -451,8 +451,8 @@ export function groupsTo3MF(meshGroups, options = {}) {
   const modelXml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">\n` +
-    `  <metadata name="Title">${escXml(options.label || 'Shapes that fit')}</metadata>\n` +
-    `  <metadata name="Application">Shapes that fit PWA</metadata>\n` +
+    `  <metadata name="Title">${escXml(options.label || 'Tessellarium')}</metadata>\n` +
+    `  <metadata name="Application">Tessellarium PWA</metadata>\n` +
     `  <resources>\n` +
     `    <basematerials id="1">\n${baseMatsXml}\n    </basematerials>\n` +
     `${objectsXml.join('\n')}\n` +

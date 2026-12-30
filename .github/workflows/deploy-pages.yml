@@ -1,4 +1,4 @@
-name: Deploy Shapes that fit to GitHub Pages
+name: Deploy Tessellarium to GitHub Pages
 
 on:
   push:
