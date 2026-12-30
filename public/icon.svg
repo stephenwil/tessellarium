@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="108" fill="#1b2354"/>
+  <!-- Isometric tessellation cluster: 3 interlocking rhombic / hexagonal cells -->
+  <g stroke="#12162e" stroke-width="10" stroke-linejoin="round">
+    <!-- Top face (sand) -->
+    <polygon points="256,82 392,160 256,238 120,160" fill="#ffe2a0"/>
+    <!-- Left face (coral) -->
+    <polygon points="120,160 256,238 256,394 120,316" fill="#ff7a4d"/>
+    <!-- Right face (sky) -->
+    <polygon points="392,160 256,238 256,394 392,316" fill="#7fd0f2"/>
+    <!-- Inner facets suggesting truncated octahedron / tiling -->
+    <polygon points="256,164 324,203 256,242 188,203" fill="#ffffff" opacity="0.92"/>
+    <polygon points="188,203 256,242 256,320 188,281" fill="#ff9f7d" opacity="0.92"/>
+    <polygon points="324,203 256,242 256,320 324,281" fill="#b4e5fa" opacity="0.92"/>
+  </g>
+</svg>

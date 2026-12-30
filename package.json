@@ -1,0 +1,20 @@
+{
+  "name": "shapes-that-fit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Installable 3D tessellation, crystal structure, Escher tile, and 15 convex pentagon tiling explorer (PWA)",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "@fontsource/familjen-grotesk": "^5.2.5",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0",
+    "vite-plugin-pwa": "^0.21.1"
+  }
+}

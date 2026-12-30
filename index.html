@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shapes that fit</title>
+  <meta name="description" content="An interactive 3D viewer for exploring tessellations, regular solids, crystal structures, steel & dislocations, Escher tiles, 17 wallpaper groups, and all 15 convex pentagon tilings.">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#1b2354">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Shapes">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+</head>
+<body>
+  <div id="app">
+    <nav id="lib" aria-label="Library">
+      <div class="brand">
+        <h1>Shapes that fit</h1>
+        <div class="brand-actions">
+          <button id="storiesBtn" type="button" class="accent">Stories</button>
+          <a class="pill" href="./pentagons.html">15 Pentagons</a>
+          <a class="pill" href="./wallpaper.html">17 Wallpapers</a>
+          <button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+          <button id="install" type="button" class="accent" hidden>Install app</button>
+        </div>
+      </div>
+      <div id="list"></div>
+    </nav>
+    <main id="stage">
+      <canvas id="gl" tabindex="0" aria-label="3D model. Drag to rotate, scroll or pinch to zoom, arrow keys to turn, click a piece to see its neighbours."></canvas>
+      <canvas id="tile" tabindex="0" hidden aria-label="Tile editor. Drag points on the outlined tile. Arrow keys move the selected point, Delete removes it."></canvas>
+      <p id="msg" role="status">Loading the 3D viewer…</p>
+      <section id="storyCard" class="story-card" hidden aria-label="Interactive guided stories"></section>
+      <div class="row" id="views">
+        <button id="front" type="button">Face on</button>
+        <button id="home" type="button">Reset view</button>
+        <button id="spin" type="button" aria-pressed="false">Spin</button>
+      </div>
+    </main>
+    <aside class="panel" id="info">
+      <div>
+        <p class="note" id="kind"></p>
+        <h2 id="name"></h2>
+      </div>
+      <p class="big" id="fact"></p>
+      <p id="text"></p>
+
+      <!-- Custom controls for Hat continuum -->
+      <div id="hatBox" class="custom-box" hidden>
+        <label for="hatMorph"><span>Tile(a, b) morph <output id="hatMorphO"></output></span><input id="hatMorph" type="range" min="4" max="96" step="0.5" value="36.6"></label>
+        <div class="row">
+          <button type="button" data-hat="4">Chevron</button>
+          <button type="button" data-hat="36.6">Hat</button>
+          <button type="button" data-hat="50">Tile(1,1)</button>
+          <button type="button" data-hat="63.4">Turtle</button>
+        </div>
+      </div>
+
+      <!-- Custom controls for Steel BCC <-> FCC & Quench -->
+      <div id="steelBox" class="custom-box" hidden>
+        <label for="steelTemp"><span>Temperature <output id="steelTempO"></output></span><input id="steelTemp" type="range" min="20" max="1200" step="10" value="20"></label>
+        <div class="row">
+          <button id="steelQuench" type="button">Quench in water</button>
+          <button id="steelAnneal" type="button">Cool slowly</button>
+        </div>
+        <p class="note" id="steelMeta"></p>
+      </div>
+
+      <!-- Custom controls for Dislocation slip -->
+      <div id="dislBox" class="custom-box" hidden>
+        <label for="dislGlide"><span>Shear glide <output id="dislGlideO"></output></span><input id="dislGlide" type="range" min="0" max="100" step="1" value="25"></label>
+        <div class="row">
+          <button id="dislPlay" type="button" aria-pressed="false">Play slip</button>
+          <button id="dislPin" type="button" aria-pressed="false">Pin with alloy atom</button>
+        </div>
+      </div>
+
+      <!-- Custom controls for the 15 Convex Pentagons -->
+      <div id="pent" hidden>
+        <svg id="pfig" viewBox="0 0 290 200" role="img" aria-label="The tile with its angles A to E and sides a to e"></svg>
+        <div id="psl"></div>
+        <p class="note" id="pnote" aria-live="polite"></p>
+        <button id="preset" type="button">Reset shape</button>
+      </div>
+
+      <p class="note" id="seen"></p>
+      <button id="edit" type="button" hidden>Edit this tile</button>
+
+      <!-- Save & Share custom designs (Escher, Pentagons 1-13, Hat) -->
+      <div id="saveBox" class="custom-box" hidden>
+        <h3>Save &amp; share</h3>
+        <div class="row">
+          <button id="saveDesign" type="button">Save preset</button>
+          <button id="shareLink" type="button">Copy share link</button>
+        </div>
+        <p class="note" id="shareNote" aria-live="polite"></p>
+        <div id="savedList" class="saved-list"></div>
+      </div>
+
+      <label for="amount"><span>Amount <output id="amountO"></output></span><input id="amount" type="range" min="1" max="4"></label>
+      <label for="spread"><span>Pull apart</span><input id="spread" type="range" min="0" max="100"></label>
+      <label for="cut"><span>Cut away</span><input id="cut" type="range" min="0" max="95"></label>
+      <label for="mess"><span>Irregularity <output id="messO"></output></span><input id="mess" type="range" min="0" max="100"></label>
+      <label for="size"><span>Atom size <output id="sizeO"></output></span><input id="size" type="range" min="20" max="100"></label>
+      <button id="layers" type="button" aria-pressed="false">Colour the stacked layers</button>
+      <div>
+        <h3>Finish</h3>
+        <div class="row" id="fin" style="margin-top:6px">
+          <button type="button" data-f="matte">Matte</button>
+          <button type="button" data-f="metal">Metal</button>
+          <button type="button" data-f="glass">Glass</button>
+        </div>
+      </div>
+
+      <!-- AD5X / 3D Print Export Studio -->
+      <div id="printBox" class="custom-box">
+        <h3>3D print (STL &amp; multicolour 3MF)</h3>
+        <div class="row">
+          <button id="stlPiece" type="button">STL single piece</button>
+          <button id="stlModel" type="button">STL full model</button>
+          <button id="mfModel" type="button">Multicolour 3MF</button>
+        </div>
+        <details id="printOpts">
+          <summary>Print settings (size, clearance, bevel, tray)</summary>
+          <div class="print-grid">
+            <label for="pSize"><span>Size <output id="pSizeO">auto</output></span><input id="pSize" type="range" min="30" max="180" step="5" value="110"></label>
+            <label id="pThickRow" for="pThick"><span>Tile thickness <output id="pThickO">4 mm</output></span><input id="pThick" type="range" min="2" max="10" step="0.5" value="4"></label>
+            <label id="pGapRow" for="pGap"><span>Clearance gap <output id="pGapO">0.20 mm</output></span><input id="pGap" type="range" min="0" max="0.5" step="0.05" value="0.2"></label>
+            <label id="pBevelRow" class="check"><input id="pBevel" type="checkbox" checked><span>Chamfer bevelled edges</span></label>
+            <label id="pTrayRow" class="check"><input id="pTray" type="checkbox"><span>Include matching puzzle tray</span></label>
+          </div>
+        </details>
+        <p class="note" id="stlNote" aria-live="polite"></p>
+      </div>
+
+      <p id="pickT" aria-live="polite"></p>
+      <button id="clear" type="button" hidden>Clear selection</button>
+    </aside>
+
+    <aside class="panel" id="editor" hidden>
+      <button id="back" type="button" aria-pressed="true">See it in 3D</button>
+      <div>
+        <h3>How the sides match</h3>
+        <div class="row" id="bases" style="margin:8px 0"></div>
+        <p class="note" id="how"></p>
+      </div>
+      <div class="row">
+        <button id="play" type="button">Play the move</button>
+        <button id="rand" type="button">Surprise me</button>
+        <button id="plain" type="button">Plain shape</button>
+      </div>
+      <div class="row">
+        <button id="mEdge" type="button">Shape edges</button>
+        <button id="mPen" type="button">Draw on tile</button>
+      </div>
+      <p class="note" id="tip"></p>
+      <div class="row">
+        <button id="undo" type="button">Undo</button>
+        <button id="redo" type="button">Redo</button>
+        <button id="next" type="button">Next point</button>
+        <button id="del" type="button">Delete point</button>
+        <button id="wipe" type="button">Clear drawing</button>
+        <button id="curve" type="button">Smooth curves</button>
+      </div>
+      <label for="zoom">Tile size<input id="zoom" type="range" min="50" max="260"></label>
+      <div class="row" id="pals"></div>
+      <p id="area" aria-live="polite"></p>
+      <div class="row">
+        <button id="copy" type="button">Copy SVG (50 mm)</button>
+        <button id="dlSvg" type="button">Download SVG</button>
+        <button id="dlEscherStl" type="button">Download STL (50 mm)</button>
+      </div>
+    </aside>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
