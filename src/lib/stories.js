@@ -165,4 +165,42 @@ export const STORIES = [
       },
     ],
   },
+  {
+    id: 'alloys',
+    title: 'Alloys, ice & diffraction',
+    subtitle: 'How mixing atoms, extreme pressure, and electron beams reveal hidden order',
+    steps: [
+      {
+        model: 'alloy',
+        title: 'Bronze: big tin atoms strain copper',
+        body: 'Tin atoms are 13% wider than copper. With the strain heat map on, you can see the glowing stress halo around each tin atom that jams dislocations.',
+        extra: { alloyKind: 'bronze', alloyPct: 10, strain: true },
+      },
+      {
+        model: 'alloy',
+        title: 'Brass switches crystals at 42% zinc',
+        body: 'Add enough zinc to copper and the extra valence electrons tip the entire FCC grid into stiffer ordered BCC β-brass.',
+        extra: { alloyKind: 'brass', alloyPct: 46, strain: false },
+      },
+      {
+        model: 'nitinol',
+        title: 'Nitinol remembers its shape',
+        body: 'Cold martensite bends easily by detwinning its zigzag layers without breaking bonds. Click "Heat to recover!" to snap it straight back into cubic austenite.',
+        extra: { nitHot: false, nitBend: 85 },
+      },
+      {
+        model: 'ice',
+        title: 'Why ice floats — and when it sinks',
+        body: 'Ordinary Ice Ih is full of wide hexagonal cages (0.92 g/cm³). Slide pressure past 2 GPa to see Ice VII: two separate diamond-ice networks threaded through each other.',
+        extra: { icePress: 2.2 },
+      },
+      {
+        model: 'quasicrystal',
+        title: 'Live diffraction: forbidden 10-fold rings',
+        body: 'Turn the 3D Quasicrystal slowly and watch the live Diffraction Scope: sharp 10-fold Bragg rings prove long-range order with no repeating unit cell.',
+        extra: { diff: true },
+        opts: { spread: 6 },
+      },
+    ],
+  },
 ];

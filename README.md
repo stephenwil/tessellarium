@@ -17,9 +17,10 @@
 
 ## What's Inside
 
-- **47 interactive 3D models** across Shapes, Materials, Patterns, and all 15 convex Pentagon tilings:
+- **50 interactive 3D models** across Shapes, Materials, Patterns, and all 15 convex Pentagon tilings:
   - **Aperiodic & 3D quasicrystals:** Hat → Turtle → Spectre continuous morph (`Tile(a, b)`), chiral Spectre, Penrose rhombs, and 3D Ammann–Kramer icosahedral Quasicrystal.
-  - **Metals & physics:** Copper (FCC), Magnesium (HCP), Iron (BCC), Steel BCC ↔ FCC temperature & martensite quench, animated Dislocation slip (pure vs. alloy-pinned), Diamond, Graphite, Table salt, Perovskite, Metal grains, Weaire–Phelan foam, and the minimal-surface trio (**Gyroid**, **Schwarz P**, **Schwarz D**).
+  - **Metals, alloys & physics:** Copper (FCC), Magnesium (HCP), Iron (BCC), Steel BCC ↔ FCC temperature & martensite quench, **Alloy Mixer Lab** (Brass FCC→BCC, Bronze bond-strain heat map, 304 Stainless), **Nitinol Shape-Memory Lab**, animated **Dislocation slip** (pure vs. alloy-pinned), **Water Ice Polymorphs (`Ice Ih` ↔ `Ice VII`)**, Diamond, Graphite, Table salt, Perovskite, Metal grains, Weaire–Phelan foam, and the minimal-surface trio (**Gyroid**, **Schwarz P**, **Schwarz D**).
+- **Live Electron / X-Ray Diffraction Scope:** real-time 2D reciprocal-space pattern projected along your current 3D camera axis — revealing 4/6-fold Bragg peaks on metals, diffuse halos on disordered Voronoi cells, and forbidden 10-fold rings on Penrose & 3D Quasicrystals.
 - **3D Print Studio (STL & Multicolour 3MF):**
   - Export single pieces or full models in binary **STL** or **multicolour `.3mf`** (separate colour objects + `<basematerials>` for OrcaSlicer, Bambu Studio, PrusaSlicer, and Flashforge AD5X).
   - Configurable size (mm), flat-tile thickness, inward clearance gap (`0.00–0.50 mm`), 45° chamfer bevels, and an optional matching rounded-corner **puzzle tray**.

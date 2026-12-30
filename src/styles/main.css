@@ -388,6 +388,49 @@ label.check input {
   padding: 6px 11px;
   font-size: 14px;
 }
+.diff-card {
+  position: absolute;
+  right: 16px;
+  bottom: 72px;
+  width: 214px;
+  background: rgba(8, 12, 36, 0.94);
+  color: #f1f3ff;
+  border: 1.5px solid #4e63a8;
+  border-radius: 12px;
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+  z-index: 4;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.diff-card .diff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7fd0f2;
+  padding: 0 2px;
+}
+.diff-card .diff-head button {
+  min-height: 26px;
+  padding: 0 8px;
+  font-size: 15px;
+  line-height: 1;
+}
+#diffCanvas {
+  position: static !important;
+  width: 196px !important;
+  height: 196px !important;
+  border-radius: 8px;
+  border: 1px solid #2b3870;
+}
+#diffNote {
+  font-size: 12px;
+  line-height: 1.3;
+  color: #b9c0e4;
+  text-align: center;
+}
 @media (max-width: 980px) {
   #app {
     height: auto;

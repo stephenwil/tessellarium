@@ -35,10 +35,16 @@
       <canvas id="tile" tabindex="0" hidden aria-label="Tile editor. Drag points on the outlined tile. Arrow keys move the selected point, Delete removes it."></canvas>
       <p id="msg" role="status">Loading the 3D viewer…</p>
       <section id="storyCard" class="story-card" hidden aria-label="Interactive guided stories"></section>
+      <div id="diffBox" class="diff-card" hidden>
+        <div class="diff-head"><span>Diffraction (live)</span><button id="diffClose" type="button" aria-label="Close diffraction">×</button></div>
+        <canvas id="diffCanvas" width="196" height="196" aria-label="Live 2D reciprocal-space diffraction pattern"></canvas>
+        <p id="diffNote"></p>
+      </div>
       <div class="row" id="views">
         <button id="front" type="button">Face on</button>
         <button id="home" type="button">Reset view</button>
         <button id="spin" type="button" aria-pressed="false">Spin</button>
+        <button id="diffBtn" type="button" aria-pressed="false">Diffraction</button>
       </div>
     </main>
     <aside class="panel" id="info">
@@ -77,6 +83,40 @@
           <button id="dislPlay" type="button" aria-pressed="false">Play slip</button>
           <button id="dislPin" type="button" aria-pressed="false">Pin with alloy atom</button>
         </div>
+      </div>
+
+      <!-- Custom controls for Alloy Mixer Lab -->
+      <div id="alloyBox" class="custom-box" hidden>
+        <div class="row" id="alloyKind">
+          <button type="button" data-alloy="brass">Brass (Cu–Zn)</button>
+          <button type="button" data-alloy="bronze">Bronze (Cu–Sn)</button>
+          <button type="button" data-alloy="stainless">304 Stainless</button>
+        </div>
+        <label for="alloyPct"><span id="alloyPctL">Composition <output id="alloyPctO"></output></span><input id="alloyPct" type="range" min="0" max="50" step="1" value="30"></label>
+        <div class="row">
+          <button id="alloyStrain" type="button" aria-pressed="false">Bond-strain heat map</button>
+        </div>
+        <p class="note" id="alloyMeta"></p>
+      </div>
+
+      <!-- Custom controls for Nitinol Shape-Memory Lab -->
+      <div id="nitBox" class="custom-box" hidden>
+        <label for="nitBend"><span>Bend / detwin <output id="nitBendO"></output></span><input id="nitBend" type="range" min="0" max="100" step="1" value="0"></label>
+        <div class="row">
+          <button id="nitCool" type="button">Cool (martensite)</button>
+          <button id="nitHeat" type="button">Heat to recover!</button>
+        </div>
+        <p class="note" id="nitMeta"></p>
+      </div>
+
+      <!-- Custom controls for Water Ice Polymorphs Lab -->
+      <div id="iceBox" class="custom-box" hidden>
+        <label for="icePress"><span>Pressure <output id="icePressO"></output></span><input id="icePress" type="range" min="0" max="2.5" step="0.1" value="0"></label>
+        <div class="row">
+          <button type="button" data-ice="0">Ice Ih (0 GPa)</button>
+          <button type="button" data-ice="2.2">Ice VII (2.2 GPa)</button>
+        </div>
+        <p class="note" id="iceMeta"></p>
       </div>
 
       <!-- Custom controls for the 15 Convex Pentagons -->

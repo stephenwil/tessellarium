@@ -12,6 +12,15 @@ import {
   tpmsMeshData,
 } from './lib/new-models.js';
 import {
+  ALLOYS,
+  STRAIN_COLORS,
+  alloyAtoms,
+  nitinolAtoms,
+  iceAtoms,
+  icePolymorphInfo,
+} from './lib/alloy-labs.js';
+import { renderDiffraction } from './lib/diffraction.js';
+import {
   meshesToBinarySTL,
   groupsTo3MF,
   buildPrintableFlatGroups,
@@ -1155,7 +1164,10 @@ const LIB = {
     schwarzp: { n: 'Schwarz P', k: 'Triply periodic minimal surface', f: 'Primitive cubic tunnels', t: 'Discovered by Hermann Schwarz in 1865. Every point curves equally in opposite directions, like a soap film stretched across an endless cubic scaffold.', s: 'Sea urchin skeletons, lightweight heat exchangers', gy: 'schwarzp', N: 2 },
     schwarzd: { n: 'Schwarz D', k: 'Triply periodic minimal surface', f: 'Diamond-lattice labyrinths', t: 'A second minimal surface from Hermann Schwarz whose two intertwined tunnel networks follow the exact geometry of diamond bonds.', s: 'Beetle scales, bone-scaffold 3D prints', gy: 'schwarzd', N: 2 },
     steel: { n: 'Steel (BCC ↔ FCC)', k: 'Phase-changing iron + carbon', f: 'Heat opens room for carbon; quench traps it', t: 'Slide the temperature past 912 °C to watch iron stretch from BCC into FCC austenite so carbon dissolves in. Click Quench to trap the carbon in strained, hard martensite.', s: 'Blades, springs, structural steel', make: (n) => steelAtoms(n, opt().temp ?? 20, !!opt().quenched), col: ['#a9b2c4', '#ff6a55'], nrm: [0, 0, 1], N: 2, atoms: 1, size: 88, fin: 'metal', custom: 'steel' },
+    alloy: { n: 'Alloy mixer (Brass, Bronze, 304)', k: 'Substitutional metal alloy lab', f: 'Mixing elements strains or switches the crystal', t: 'Swap atoms in a real metal crystal. Watch zinc tip copper from FCC into BCC β-brass, see oversized tin atoms strain bronze, or add 8% nickel to stabilise non-magnetic 304 stainless steel.', s: 'Musical instruments, marine bronze, kitchen sinks', make: (n) => alloyAtoms(n, opt().alloyKind || 'brass', opt().alloyPct ?? 30, !!opt().strain), col: ['#d9764a', '#9eb6d4', '#69c9b4'], nrm: [1, 1, 1], N: 2, atoms: 1, size: 92, fin: 'metal', custom: 'alloy' },
+    nitinol: { n: 'Nitinol (shape memory)', k: 'NiTi martensite ↔ austenite', f: 'Bend it cold, heat it, and it snaps back', t: 'In cold martensite, Nitinol bends by flipping zigzag twin layers without breaking bonds. Heat it past its transformation point and every atom snaps straight back into cubic B2 austenite.', s: 'Medical stents, bendable glasses frames, spacecraft actuators', make: (n) => nitinolAtoms(n, !!opt().nitHot, opt().nitBend ?? 0), col: ['#8ea4d2', '#ff9b6a'], nrm: [0, 1, 0], N: 2, atoms: 1, size: 84, fin: 'metal', custom: 'nitinol' },
     dislocation: { n: 'Dislocation slip', k: 'Crystal defect in motion', f: 'Metals bend one ripple at a time', t: 'Instead of sliding an entire layer of atoms at once, an extra half-plane ripples across the crystal like a wrinkle in a rug. Pin it with a larger alloy atom to see why alloys are stronger.', s: 'Bending copper wire, work-hardened brass', make: (n) => dislocationAtoms(n, opt().glide ?? 25, !!opt().pinned), col: ['#d9764a', '#7fd0f2', '#ffe2a0'], nrm: [0, 1, 0], N: 2, atoms: 1, size: 90, fin: 'metal', custom: 'dislocation' },
+    ice: { n: 'Water ice (Ih ↔ VII)', k: 'Hydrogen-bonded crystal polymorphs', f: 'Open cages float; extreme pressure threads two lattices', t: 'At atmospheric pressure water freezes into open hexagonal rings (Ice Ih), leaving empty channels so ice floats. Above 2 GPa it collapses into Ice VII — two independent diamond-like ice networks threaded through each other.', s: 'Snowflakes, glaciers, deep ocean exoplanets & diamond inclusions', make: (n) => iceAtoms(n, opt().icePress ?? 0), col: ['#7fd0f2', '#ff7a4d'], nrm: [0, 0, 1], N: 2, atoms: 1, bonds: 1, size: 75, fin: 'matte', custom: 'ice' },
   },
   Patterns: {
     escher: { n: 'Escher tile (yours)', k: 'Repeating, irregular tile', f: 'You design the shape', t: 'Start from a square, hexagon or triangle and bend a side. The matching side bends with it, so the copies always lock together.', s: 'M.C. Escher’s lizards, birds and fish', make: escher, flat: 1, N: 3 },
@@ -1397,6 +1409,7 @@ function gl() {
   clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e3);
 }
 
+let diffOn = false;
 const draw = () => {
   if (!raf) {
     raf = requestAnimationFrame(() => {
@@ -1404,6 +1417,9 @@ const draw = () => {
       if (!ren || editing) return;
       if (ctl.autoRotate) ctl.update();
       ren.render(scene, cam);
+      if (diffOn && !editing) {
+        $('diffNote').textContent = renderDiffraction($('diffCanvas'), P, cam);
+      }
       if (ctl.autoRotate) draw();
     });
   }
@@ -1492,10 +1508,15 @@ function tpmsGeom(kind, n) {
   return b;
 }
 
-const colours = () =>
-  it().make === escher
-    ? pals[S.pal].map((c) => ({ '#1d2a5b': '#6f83e0', '#111111': '#565c6b' })[c] || c)
-    : it().col || pal.mix;
+const colours = () => {
+  if (it().make === escher) return pals[S.pal].map((c) => ({ '#1d2a5b': '#6f83e0', '#111111': '#565c6b' })[c] || c);
+  if (it().custom === 'alloy') {
+    if (opt().strain) return STRAIN_COLORS;
+    const sp = ALLOYS[opt().alloyKind || 'brass'];
+    return [sp.hostCol, sp.soluteCol, sp.thirdCol || '#69c9b4'];
+  }
+  return it().col || pal.mix;
+};
 
 function rebuild(refit) {
   const I3 = it();
@@ -1550,15 +1571,18 @@ function rebuild(refit) {
         p.m.userData.p = p;
         group.add(p.m);
       }
-      if (I3.M?.bond) {
+      if (I3.M?.bond || I3.bonds) {
         const cy = new THREE.CylinderGeometry(0.045, 0.045, 1, 10);
         group.bonds = [];
         P.forEach((a, i) => {
           for (let j = i + 1; j < P.length; j++) {
             const b = P[j];
+            if (I3.bonds && a.s !== b.s) continue; // Keep Ice VII's two interpenetrating networks distinct!
+            const lim = a.bondMax || a.r * 2.02;
             const d = len(sub(a.p, b.p));
-            if (d < a.r * 2.02) {
-              const m = new THREE.Mesh(cy, mat('#ffffff'));
+            if (d < lim) {
+              const col = I3.bonds ? colours()[a.c % colours().length] : '#ffffff';
+              const m = new THREE.Mesh(cy, mat(col));
               m.scale.y = d;
               m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...sub(b.p, a.p)).normalize());
               m.userData.ab = [a, b];
@@ -1689,6 +1713,48 @@ function panel() {
     $('dislPlay').textContent = dislAnim ? 'Pause slip' : 'Play slip';
   }
 
+  $('alloyBox').hidden = i.custom !== 'alloy';
+  if (i.custom === 'alloy') {
+    const kind = o.alloyKind || 'brass';
+    const spec = ALLOYS[kind];
+    const pct = Math.min(spec.maxPct, o.alloyPct ?? spec.defaultPct);
+    o.alloyPct = pct;
+    const desc = spec.describe(pct);
+    document.querySelectorAll('#alloyKind button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.alloy === kind));
+    $('alloyPct').max = spec.maxPct;
+    $('alloyPct').value = pct;
+    $('alloyPctL').innerHTML = `${spec.solute} content <output id="alloyPctO">${pct}% ${spec.solute}</output>`;
+    $('alloyStrain').setAttribute('aria-pressed', !!o.strain);
+    $('fact').textContent = desc.phase;
+    $('alloyMeta').textContent = o.strain ? 'Heat map: blue = relaxed lattice, red = high elastic bond strain around mismatched atoms.' : desc.note;
+  }
+
+  $('nitBox').hidden = i.custom !== 'nitinol';
+  if (i.custom === 'nitinol') {
+    const hot = !!o.nitHot;
+    const bend = Math.round(o.nitBend ?? 0);
+    $('nitBend').value = hot ? 0 : bend;
+    $('nitBend').disabled = hot;
+    $('nitBendO').textContent = hot ? '0% (recovered!)' : `${bend}%`;
+    $('nitCool').setAttribute('aria-pressed', !hot);
+    $('nitHeat').setAttribute('aria-pressed', hot);
+    $('fact').textContent = hot ? 'Austenite (cubic B2, memory shape)' : bend > 20 ? 'Detwinned martensite (bent)' : 'Twinned martensite (cold, balanced)';
+    $('nitMeta').textContent = hot
+      ? 'Heated above transformation temperature: every sheared twin flips straight back into cubic order.'
+      : 'Drag Bend to detwin the zigzag layers, then click "Heat to recover!" to watch shape memory in action.';
+  }
+
+  $('iceBox').hidden = i.custom !== 'ice';
+  if (i.custom === 'ice') {
+    const pGpa = +(o.icePress ?? 0);
+    const info = icePolymorphInfo(pGpa);
+    $('icePress').value = pGpa;
+    $('icePressO').textContent = `${pGpa.toFixed(1)} GPa`;
+    document.querySelectorAll('#iceBox [data-ice]').forEach((b) => b.setAttribute('aria-pressed', info.isHigh ? +b.dataset.ice >= 2 : +b.dataset.ice < 2));
+    $('fact').textContent = `${info.name} · ${info.density}`;
+    $('iceMeta').textContent = info.note;
+  }
+
   // Save & Share box for customisable designs (Escher, Hat, Pentagons 1-13)
   const canSave = X.id === 'escher' || X.id === 'hat' || (i.pent && PENT[i.pent].sl.length > 0);
   $('saveBox').hidden = !canSave;
@@ -1740,7 +1806,7 @@ function panel() {
 
 function go(id) {
   if (!ITEM[id]) return;
-  if (X.id !== id) stopDislAnim();
+  if (X.id !== id) { stopDislAnim(); stopNitAnim(); }
   X.id = id;
   $('stlNote').textContent = '';
   $('shareNote').textContent = '';
@@ -1756,6 +1822,8 @@ function edit(v) {
   $('tile').hidden = $('editor').hidden = !v;
   $('gl').style.visibility = v ? 'hidden' : '';
   $('views').hidden = $('info').hidden = v;
+  if (v) $('diffBox').hidden = true;
+  else $('diffBox').hidden = !diffOn;
   if (v) {
     size();
     info();
@@ -1906,6 +1974,89 @@ $('dislPin').onclick = () => {
   opt().pinned = !opt().pinned;
   rebuild(false);
 };
+
+// ---------- Alloy Mixer, Nitinol Shape-Memory, Ice Polymorphs, and Diffraction Scope
+$('alloyKind').onclick = (e) => {
+  const k = e.target.dataset.alloy;
+  if (!k) return;
+  opt().alloyKind = k;
+  opt().alloyPct = ALLOYS[k].defaultPct;
+  rebuild(false);
+};
+$('alloyPct').oninput = (e) => {
+  opt().alloyPct = +e.target.value;
+  later(() => rebuild(false));
+};
+$('alloyStrain').onclick = () => {
+  opt().strain = !opt().strain;
+  rebuild(false);
+};
+
+let nitAnim = 0;
+function stopNitAnim() {
+  if (nitAnim) { cancelAnimationFrame(nitAnim); nitAnim = 0; }
+}
+$('nitBend').oninput = (e) => {
+  stopNitAnim();
+  opt().nitHot = false;
+  opt().nitBend = +e.target.value;
+  later(() => rebuild(false));
+};
+$('nitCool').onclick = () => {
+  stopNitAnim();
+  opt().nitHot = false;
+  rebuild(false);
+};
+$('nitHeat').onclick = () => {
+  stopNitAnim();
+  const o = opt();
+  if (still || (o.nitBend ?? 0) <= 1) {
+    o.nitHot = true;
+    o.nitBend = 0;
+    rebuild(false);
+    return;
+  }
+  const startBend = o.nitBend ?? 0;
+  const t0 = performance.now();
+  const dur = 750;
+  const stepNit = (now) => {
+    if (X.id !== 'nitinol') { stopNitAnim(); return; }
+    const u = Math.min(1, (now - t0) / dur);
+    const ease = 1 - (1 - u) ** 3;
+    o.nitBend = startBend * (1 - ease);
+    if (u >= 1) {
+      o.nitHot = true;
+      o.nitBend = 0;
+      nitAnim = 0;
+      rebuild(false);
+      return;
+    }
+    rebuild(false);
+    nitAnim = requestAnimationFrame(stepNit);
+  };
+  nitAnim = requestAnimationFrame(stepNit);
+};
+
+$('icePress').oninput = (e) => {
+  opt().icePress = +e.target.value;
+  later(() => rebuild(false));
+};
+$('iceBox').onclick = (e) => {
+  const v = e.target.dataset.ice;
+  if (v !== undefined) {
+    opt().icePress = +v;
+    rebuild(true);
+  }
+};
+
+function setDiffraction(on) {
+  diffOn = on;
+  $('diffBtn').setAttribute('aria-pressed', on);
+  $('diffBox').hidden = !on || editing;
+  if (on) draw();
+}
+$('diffBtn').onclick = () => setDiffraction(!diffOn);
+$('diffClose').onclick = () => setDiffraction(false);
 
 // ---------- Save & Share custom designs (localStorage + URL hash encoding)
 const PRESETS_KEY = 'shapes-that-fit-presets';
@@ -2072,6 +2223,13 @@ function runStoryStep() {
     if (st.extra.morph !== undefined) o.morph = st.extra.morph;
     if (st.extra.glide !== undefined) o.glide = st.extra.glide;
     if (st.extra.pinned !== undefined) o.pinned = st.extra.pinned;
+    if (st.extra.alloyKind !== undefined) o.alloyKind = st.extra.alloyKind;
+    if (st.extra.alloyPct !== undefined) o.alloyPct = st.extra.alloyPct;
+    if (st.extra.strain !== undefined) o.strain = st.extra.strain;
+    if (st.extra.nitHot !== undefined) o.nitHot = st.extra.nitHot;
+    if (st.extra.nitBend !== undefined) o.nitBend = st.extra.nitBend;
+    if (st.extra.icePress !== undefined) o.icePress = st.extra.icePress;
+    if (st.extra.diff !== undefined) setDiffraction(!!st.extra.diff);
   }
   rebuild(true);
   if (st.front) aim(true);
